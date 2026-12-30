@@ -1,136 +1,183 @@
 export const companyDetails = {
   name: "HARVID(India)",
-  brandName: "HARVID(India)",
-  fullName: "HARVID(India) Tech & Software Solutions",
-  logo: "/favicon-512x512.png",
-  positioning: "HARVID(India) — Building AI-Powered Software Solutions for Modern Businesses.",
-  tagline: "Building AI-Powered Software Solutions for Modern Businesses",
-  description: "HARVID(India) turns complex business challenges into fast, intelligent software. From custom SaaS web apps and AI automation to specialized systems like Bar OS and Jewellery ERP, we build software engineered for speed and revenue growth.",
-  establishedYear: 2026,
-  status: "Active Software Studio",
+  tagline: "AI agents that get work done",
+  description: "HARVID(India) builds AI agents, MCP integrations and agentic workflows for businesses, along with the websites and software around them.",
   contact: {
     email: "harvidtech@gmail.com",
-    phone: "6381901759",
+    phone: "+916381901759",
     displayPhone: "+91 6381901759",
+    whatsappNumber: "916381901759",
     whatsappLink: "https://wa.me/916381901759",
     address: "HARVID Tech Studio",
-  },
-  stats: [
-    { label: "Completed Systems", value: "10+ Systems", detail: "Active Production Builds" },
-    { label: "Platform SLA Uptime", value: "99.99%", detail: "Enterprise Grade Cloud" },
-    { label: "API Response Speed", value: "< 20ms", detail: "High-Concurrency FastAPI" },
-    { label: "Industries Served", value: "Multi-Industry", detail: "Hospitality, Retail, SaaS" },
-  ],
-  techStack: [
-    "React", "Python", "FastAPI", "Node.js", "PostgreSQL", "PyTorch / AI", "Docker", "Tailwind CSS"
-  ]
+  }
 };
+
+// Scripted scenarios for the hero demo. No real customer data.
+export const agentScenarios = [
+  {
+    id: "support",
+    label: "Support",
+    request: "A customer says their order arrived damaged and wants a replacement.",
+    steps: [
+      { tool: "WhatsApp", text: "Read the message and the photo" },
+      { tool: "Orders", text: "Found the order, delivered yesterday" },
+      { tool: "Policy docs", text: "Damaged items qualify for a free replacement" },
+      { tool: "Inventory", text: "Same item is in stock" }
+    ],
+    approval: "Send a replacement and reply to the customer?",
+    result: "Replacement booked. Customer notified on WhatsApp."
+  },
+  {
+    id: "sales",
+    label: "Sales",
+    request: "A new enquiry came in from the website overnight.",
+    steps: [
+      { tool: "Website", text: "Read the enquiry and requirements" },
+      { tool: "CRM", text: "New contact, no earlier conversations" },
+      { tool: "Price list", text: "Matched the request to two packages" },
+      { tool: "Calendar", text: "Found a free slot tomorrow at 11:00" }
+    ],
+    approval: "Send the quote and offer the 11:00 call?",
+    result: "Quote sent. Call offered and lead saved to the CRM."
+  },
+  {
+    id: "accounts",
+    label: "Accounts",
+    request: "A supplier emailed an invoice that needs to be paid this week.",
+    steps: [
+      { tool: "Email", text: "Opened the attached PDF invoice" },
+      { tool: "Purchase orders", text: "Items and quantities match the order" },
+      { tool: "Tax check", text: "GST number and totals are consistent" },
+      { tool: "Accounting", text: "Draft entry prepared" }
+    ],
+    approval: "Post the entry and schedule the payment?",
+    result: "Entry posted. Payment scheduled for Friday."
+  }
+];
+
+export const aiServicesData = [
+  {
+    id: "ai-agents",
+    title: "AI agents",
+    desc: "Agents that finish a task instead of only answering a question. They read the request, plan the steps, use your tools and report back.",
+    example: "Handle support requests, follow up leads, process invoices"
+  },
+  {
+    id: "mcp",
+    title: "MCP servers",
+    desc: "We connect AI to the systems you already run, using the open standard built for the job.",
+    example: "Your CRM, database or ERP, usable by any agent"
+  },
+  {
+    id: "agentic-workflows",
+    title: "Agentic workflows",
+    desc: "Several agents, each with one job, passing work between them. People step in where a decision matters.",
+    example: "Research, draft, check, then ask for approval"
+  },
+  {
+    id: "ai-engineering",
+    title: "AI engineering",
+    desc: "Already have a product? Our engineers add AI to it: assistants, search across your documents, and model integrations that are tested before your customers see them.",
+    example: "An assistant inside your app that knows your own documents"
+  }
+];
+
+export const mcpSystems = [
+  "WhatsApp and email",
+  "CRM and sales",
+  "Billing and ERP",
+  "Databases",
+  "Files and documents",
+  "Your own software"
+];
+
+export const softwareServicesData = [
+  {
+    id: "websites",
+    title: "Websites",
+    desc: "Fast, modern sites that explain what you do and bring in enquiries."
+  },
+  {
+    id: "web-mobile-apps",
+    title: "Web and mobile apps",
+    desc: "Customer portals, dashboards and apps for iOS and Android."
+  },
+  {
+    id: "business-software",
+    title: "Business software",
+    desc: "Billing, inventory, staff and operations tools shaped around how you work."
+  },
+  {
+    id: "cloud-integration",
+    title: "Cloud and integrations",
+    desc: "Hosting, deployment and APIs that keep your systems talking to each other."
+  }
+];
+
+export const processSteps = [
+  {
+    title: "Pick one job",
+    desc: "We find a repetitive task that costs your team real time, and agree what a good result looks like."
+  },
+  {
+    title: "Connect your tools",
+    desc: "The agent gets access only to the systems it needs for that job."
+  },
+  {
+    title: "Run with approval",
+    desc: "It does the work, and your team approves each action before it goes out."
+  },
+  {
+    title: "Give it more room",
+    desc: "Once you trust the results, routine cases run on their own. Unusual ones still come to you."
+  }
+];
+
+export const enquiryTopics = [
+  "AI agent",
+  "MCP integration",
+  "Agentic workflow",
+  "AI in my existing product",
+  "Website",
+  "Web or mobile app",
+  "Business software",
+  "Not sure yet"
+];
 
 export const teamData = [
   {
     name: "A. Vasanth",
     role: "Founder",
-    focus: "Software Engineering & Architecture",
-    bio: "Software developer and systems architect driving HARVID's technology stack, cloud backends, and custom software platforms.",
+    focus: "AI & Software Engineering",
+    bio: "Leads engineering at HARVID, from AI agents and MCP integrations to the software and cloud systems behind them.",
     avatar: "/vasanth.jpg"
   },
   {
     name: "T. S. Padmesh",
     role: "Founder",
     focus: "Marketing & Growth Strategy",
-    bio: "Head of marketing, business development, and client relations driving HARVID's market presence and enterprise outreach.",
+    bio: "Leads marketing, business development and client relations, and is your first point of contact for a new project.",
     avatar: "/padmesh.jpg"
   }
 ];
 
-export const servicesData = [
-  {
-    id: "custom-software",
-    title: "Custom Software Development",
-    icon: "Code2",
-    shortDesc: "Bespoke full-stack web and desktop applications engineered specifically for your unique business workflows.",
-    fullDesc: "We build custom software solutions ground-up using modern frameworks like React and FastAPI. No rigid off-the-shelf templates—every module is tailored to automate your operations.",
-    features: [
-      "Custom Full-Stack Web & Business Software",
-      "Tailored Operations & Administration Dashboards",
-      "High-Speed RESTful API & Database Architecture",
-      "Automated Workflow & Data Pipeline Development"
-    ],
-    techStack: ["React", "FastAPI", "Python", "PostgreSQL", "Tailwind CSS"]
-  },
-  {
-    id: "ai-ml-solutions",
-    title: "AI & ML Solutions",
-    icon: "BrainCircuit",
-    shortDesc: "Transform raw company data into intelligent predictive insights, automated classification, and AI assistants.",
-    fullDesc: "Harness artificial intelligence, machine learning data pipelines, and custom AI models to automate decision-making, predictive forecasting, and intelligent data routing.",
-    features: [
-      "Predictive Analytics & Revenue Forecasting",
-      "Automated AI Document & Image Processing",
-      "Custom Machine Learning Pipeline Development",
-      "LLM & Intelligent Inquiry Automation"
-    ],
-    techStack: ["Python", "PyTorch", "FastAPI", "OpenCV", "Pandas"]
-  },
-  {
-    id: "web-mobile-apps",
-    title: "Web & Mobile Applications",
-    icon: "Smartphone",
-    shortDesc: "Fast, responsive web portals and mobile app solutions designed for seamless user experience.",
-    fullDesc: "Delivering cross-platform mobile and web applications with sub-second page loads, offline synchronization, and intuitive UI/UX built to Apple and Swiggy standards.",
-    features: [
-      "Responsive React Web & Customer Portals",
-      "Cross-Platform iOS & Android App Development",
-      "Real-Time Data Sync & Push Notifications",
-      "Sub-20ms Page Load & API Execution"
-    ],
-    techStack: ["React", "React Native", "FastAPI", "PostgreSQL", "Tailwind"]
-  },
-  {
-    id: "business-automation",
-    title: "Business Automation",
-    icon: "Sparkles",
-    shortDesc: "Eliminate repetitive manual tasks, billing bottlenecks, and data entry errors with automated workflows.",
-    fullDesc: "Automate core business functions from inventory tracking and peg/gram calculations to automated invoice generation and customer notification triggers.",
-    features: [
-      "Automated Invoicing & GST Billing Engines",
-      "Inventory Telemetry & Real-Time Stock Sync",
-      "Automated Customer Notification Triggers",
-      "Staff Attendance & Payroll Reconciliation"
-    ],
-    techStack: ["Python", "FastAPI", "Node.js", "Redis", "PostgreSQL"]
-  },
-  {
-    id: "cloud-deployment",
-    title: "Cloud & Deployment",
-    icon: "Cloud",
-    shortDesc: "Scalable cloud infrastructure hosting, Docker containerization, and zero-downtime CI/CD deployments.",
-    fullDesc: "Deploy your software on high-availability cloud infrastructure with automated database backups, microservices containerization, and enterprise SSL/TLS security.",
-    features: [
-      "Docker Containerization & Cloud Deployment",
-      "Automated CI/CD Release Pipelines",
-      "PostgreSQL Database Clustering & Alembic Migrations",
-      "99.99% SLA Uptime & Server Monitoring"
-    ],
-    techStack: ["Docker", "Render", "PostgreSQL", "FastAPI", "Alembic"]
-  },
-  {
-    id: "enterprise-solutions",
-    title: "Enterprise Solutions & API Integration",
-    icon: "Layers",
-    shortDesc: "Unify fragmented ERP, CRM, billing, and payment systems into a synchronized software ecosystem.",
-    fullDesc: "Eliminate data silos with custom high-speed API middleware, legacy software synchronization, and secure webhook integrations.",
-    features: [
-      "Custom REST & GraphQL Middleware",
-      "ERP, CRM & Point-of-Sale (POS) Integrations",
-      "Role-Based Access Control (RBAC) & OAuth2 Security",
-      "Third-Party Payment & Hardware SDK Sync"
-    ],
-    techStack: ["FastAPI", "Node.js", "OAuth2", "GraphQL", "PostgreSQL"]
-  }
-];
-
 export const caseStudiesData = [
+  {
+    id: "ai-automation-hub",
+    title: "Enterprise AI Business Automation Engine",
+    clientCategory: "Cloud SaaS & Corporate Operations",
+    badge: "AI Platform",
+    problem: "Corporate operations teams waste hundreds of manual hours extracting data from physical documents, routing customer requests, and compiling multi-department reports.",
+    solution: "Created a multi-tenant AI automation hub featuring automated document OCR extraction, intelligent inquiry routing, and predictive executive reporting dashboards.",
+    technologies: ["Python", "PyTorch / LLM", "FastAPI", "Docker", "PostgreSQL"],
+    result: "10x faster document processing & 40% labor reduction",
+    highlights: [
+      "Automated Document Data OCR",
+      "Predictive Revenue Forecasting",
+      "Automated Workflow Triggers",
+      "Sub-20ms Analytics Endpoints"
+    ]
+  },
   {
     id: "bar-club-os",
     title: "Bar & Club Operating System (Bar OS™)",
@@ -162,44 +209,5 @@ export const caseStudiesData = [
       "RFID Barcode Billing",
       "GST Compliant Invoice Engine"
     ]
-  },
-  {
-    id: "ai-automation-hub",
-    title: "Enterprise AI Business Automation Engine",
-    clientCategory: "Cloud SaaS & Corporate Operations",
-    badge: "AI Platform",
-    problem: "Corporate operations teams waste hundreds of manual hours extracting data from physical documents, routing customer requests, and compiling multi-department reports.",
-    solution: "Created a multi-tenant AI automation hub featuring automated document OCR extraction, intelligent inquiry routing, and predictive executive reporting dashboards.",
-    technologies: ["Python", "PyTorch / LLM", "FastAPI", "Docker", "PostgreSQL"],
-    result: "10x faster document processing & 40% labor reduction",
-    highlights: [
-      "Automated Document Data OCR",
-      "Predictive Revenue Forecasting",
-      "Automated Workflow Triggers",
-      "Sub-20ms Analytics Endpoints"
-    ]
-  }
-];
-
-export const whyHarvidData = [
-  {
-    title: "Direct Founder Engineering",
-    desc: "Speak and collaborate directly with hands-on software founders and architects. No middle managers or lost requirements.",
-    icon: "UserCheck"
-  },
-  {
-    title: "Real Production Systems",
-    desc: "We don't just sell software concepts. We have real, battle-tested systems actively operating in hospitality, retail, and cloud SaaS.",
-    icon: "ShieldCheck"
-  },
-  {
-    title: "Sub-20ms Speed & Cloud Scalability",
-    desc: "Built on high-performance FastAPI, React, and PostgreSQL. Engineered for sub-second page loads and zero-lag concurrency.",
-    icon: "Zap"
-  },
-  {
-    title: "100% Customized Automation",
-    desc: "Software built around your exact business workflow rather than forcing your business to fit into rigid off-the-shelf templates.",
-    icon: "Sliders"
   }
 ];

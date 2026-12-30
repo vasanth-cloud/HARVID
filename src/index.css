@@ -1,55 +1,146 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #0d0b0c;
+  --surface: #181516;
+  --raised: #242021;
+  --line: #373132;
+  --ink: #f6f3f3;
+  --muted: #b3aaab;
+  --accent: #ff5a52;
+  color-scheme: dark;
+}
+
+:root.light {
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --raised: #ebebed;
+  --line: #d5d3d6;
+  --ink: #171315;
+  --muted: #5d5659;
+  --accent: #c8101a;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-brand: #cf121b;
+  --color-brand-deep: #a90c14;
+}
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    scroll-padding-top: 5rem;
   }
 
-  /* Dark Mode Default */
-  html.dark body {
-    background-color: #090d16;
-    color: #f8fafc;
-    color-scheme: dark;
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
   }
 
-  /* Light Mode */
-  html.light body {
-    background-color: #f8fafc;
-    color: #0f172a;
-    color-scheme: light;
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button, select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
-/* Glassmorphism Cards - Dark */
-html.dark .glass-card {
-  background-color: rgba(15, 23, 42, 0.85);
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .display {
+    font-stretch: 116%;
+    font-weight: 780;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .display-1 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); }
+  .display-2 { font-size: clamp(2rem, 4.2vw, 3.4rem); }
+
+  /* The cut corner comes from the HARVID emblem */
+  .cut {
+    --cut: 22px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  }
+
+  .btn {
+    --cut: 11px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.5rem;
+    font-weight: 650;
+    transition: background-color 150ms;
+  }
+
+  /* The cut corner would clip an outer focus ring, so draw it inside */
+  .btn:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -5px;
+  }
+
+  .btn-brand { background: var(--color-brand); color: #fff; }
+  .btn-brand:hover { background: var(--color-brand-deep); }
+  .btn-quiet { background: var(--raised); color: var(--ink); }
+  .btn-quiet:hover { background: var(--line); }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    font-size: 1rem;
+  }
+
+  .field::placeholder { color: var(--muted); }
 }
 
-/* Glassmorphism Cards - Light */
-html.light .glass-card {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-color: rgba(226, 232, 240, 0.9);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06);
+dialog::backdrop {
+  background: rgb(8 6 7 / 0.78);
 }
 
-/* Custom Scrollbar */
-html.dark ::-webkit-scrollbar-track {
-  background: #090d16;
-}
-html.dark ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(6px); }
 }
 
-html.light ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+@keyframes flow {
+  to { stroke-dashoffset: -24; }
 }
-html.light ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+
+.step-in { animation: step-in 260ms ease-out; }
+.flow { stroke-dasharray: 6 6; animation: flow 1.4s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .step-in, .flow { animation: none; }
 }
