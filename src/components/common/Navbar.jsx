@@ -8,7 +8,7 @@ const navLinks = [
   { id: 'mcp', label: 'MCP' },
   { id: 'software', label: 'Websites & software' },
   { id: 'products', label: 'Our work' },
-  { id: 'about', label: 'Founders' },
+  { id: 'about', label: 'Team' },
 ];
 
 export default function Navbar({ onOpenQuoteModal }) {

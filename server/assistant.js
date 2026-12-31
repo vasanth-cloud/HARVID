@@ -139,7 +139,11 @@ async function voiceToken(res) {
   return sendJson(res, 200, { token: name, model: VOICE_MODEL, maxMs: VOICE_CALL_MS });
 }
 
-function isSameOrigin(req) {
+// The live website is hosted separately from this server, so it is allowed by name
+const SITE_ORIGINS = ['https://harvid.in', 'https://www.harvid.in'];
+
+function isAllowedOrigin(req) {
+  if (SITE_ORIGINS.includes(req.headers.origin)) return true;
   try {
     return new URL(req.headers.origin).host === req.headers.host;
   } catch {
@@ -153,9 +157,22 @@ export async function handleAssistant(req, res) {
   const kind = { '/api/assistant/chat': 'chat', '/api/assistant/voice': 'voice' }[path];
   if (!kind) return false;
 
+  if (SITE_ORIGINS.includes(req.headers.origin)) {
+    res.setHeader('access-control-allow-origin', req.headers.origin);
+    res.setHeader('vary', 'Origin');
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, {
+        'access-control-allow-methods': 'POST',
+        'access-control-allow-headers': 'content-type',
+        'access-control-max-age': '86400'
+      }).end();
+      return true;
+    }
+  }
+
   try {
     if (req.method !== 'POST') sendJson(res, 405, { error: 'method_not_allowed' });
-    else if (!isSameOrigin(req)) sendJson(res, 403, { error: 'forbidden' });
+    else if (!isAllowedOrigin(req)) sendJson(res, 403, { error: 'forbidden' });
     else if (!process.env.GEMINI_API_KEY) sendJson(res, 503, { error: 'unavailable' });
     else if (!withinLimits(kind, req.headers['cf-connecting-ip'] || req.socket.remoteAddress)) {
       sendJson(res, 429, { error: 'limit' });

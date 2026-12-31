@@ -1,3 +1,5 @@
+import { assistantUrl } from './config';
+
 const OUTPUT_RATE = 24000;
 
 function toBase64(buffer) {
@@ -90,7 +92,7 @@ export function startVoiceCall({ history, onState, onTranscript, onEnd }) {
     }
     if (over) return mic.getTracks().forEach((track) => track.stop());
 
-    const response = await fetch('/api/assistant/voice', { method: 'POST' });
+    const response = await fetch(`${assistantUrl}/api/assistant/voice`, { method: 'POST' });
     if (!response.ok) return stop(response.status === 429 ? 'limit' : 'unavailable');
     const { token, model, maxMs } = await response.json();
     const { GoogleGenAI, Modality } = await sdk;

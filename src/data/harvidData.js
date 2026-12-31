@@ -147,17 +147,18 @@ export const enquiryTopics = [
 export const teamData = [
   {
     name: "A. Vasanth",
-    role: "Founder",
-    focus: "AI & Software Engineering",
-    bio: "Leads engineering at HARVID, from AI agents and MCP integrations to the software and cloud systems behind them.",
-    avatar: "/vasanth.jpg"
+    role: "Founder & AI Engineer",
+    bio: "Leads engineering at HARVID, from AI agents and MCP integrations to the software and cloud systems behind them."
   },
   {
     name: "T. S. Padmesh",
     role: "Founder",
     focus: "Marketing & Growth Strategy",
-    bio: "Leads marketing, business development and client relations, and is your first point of contact for a new project.",
-    avatar: "/padmesh.jpg"
+    bio: "Leads marketing, business development and client relations, and is your first point of contact for a new project."
+  },
+  {
+    name: "S. K. Surendar Ram",
+    role: "AI Developer"
   }
 ];
 

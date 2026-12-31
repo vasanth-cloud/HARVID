@@ -24,8 +24,8 @@ ${list(processSteps, (s) => `${s.title}: ${s.desc}`)}
 SYSTEMS BUILT
 ${list(caseStudiesData, (c) => `${c.title}. Problem: ${c.problem} Solution: ${c.solution}`)}
 
-FOUNDERS
-${list(teamData, (m) => `${m.name}, ${m.role}, ${m.focus}. ${m.bio}`)}
+TEAM
+${list(teamData, (m) => `${[m.name, m.role, m.focus].filter(Boolean).join(', ')}. ${m.bio || ''}`.trim())}
 
 CONTACT
 WhatsApp and phone: ${companyDetails.contact.displayPhone}. Email: ${companyDetails.contact.email}.

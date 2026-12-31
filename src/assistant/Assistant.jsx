@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Mic, PhoneOff, SendHorizontal, X } from 'lucide-react';
 import { companyDetails } from '../data/harvidData';
+import { assistantUrl } from './config';
 import { startVoiceCall } from './voiceCall';
 
 const starters = [
@@ -101,7 +102,7 @@ export default function Assistant() {
     setProblem('');
     setIsReplying(true);
     try {
-      const response = await fetch('/api/assistant/chat', {
+      const response = await fetch(`${assistantUrl}/api/assistant/chat`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ messages: history.map(({ role, text: body }) => ({ role, text: body })) })

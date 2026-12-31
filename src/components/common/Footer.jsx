@@ -7,7 +7,7 @@ const links = [
   { id: 'mcp', label: 'MCP' },
   { id: 'software', label: 'Websites & software' },
   { id: 'products', label: 'Our work' },
-  { id: 'about', label: 'Founders' },
+  { id: 'about', label: 'Team' },
   { id: 'contact', label: 'Contact' },
 ];
 
