@@ -4,7 +4,6 @@ import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import Modal from './components/common/Modal';
 import Toast from './components/common/Toast';
-import Assistant from './assistant/Assistant';
 import Hero from './components/public/Hero';
 import Services from './components/public/Services';
 import McpSection from './components/public/McpSection';
@@ -45,7 +44,6 @@ function MainApp() {
         onClose={() => setIsQuoteModalOpen(false)}
         onShowToast={setToastMessage}
       />
-      <Assistant />
       <Toast message={toastMessage} onClose={() => setToastMessage('')} />
     </>
   );
