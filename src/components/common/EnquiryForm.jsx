@@ -1,14 +1,53 @@
-import React, { useId } from 'react';
-import { companyDetails, enquiryTopics } from '../../data/harvidData';
+import React, { useId, useState } from 'react';
+import { companyDetails, enquiryFormKey, enquiryTopics } from '../../data/harvidData';
 
-// The site has no backend, so an enquiry is handed to WhatsApp or the visitor's
-// email app. The confirmation must say that they still have to press send.
+async function sendEmail(data) {
+  const body = new FormData();
+  body.append('access_key', enquiryFormKey);
+  body.append('subject', `Website enquiry from ${data.get('name')}`);
+  for (const field of ['name', 'email', 'topic', 'message']) body.append(field, data.get(field));
+  if (data.get('botcheck')) body.append('botcheck', 'true');
+  const response = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST', body, signal: AbortSignal.timeout(20000)
+  });
+  if (!response.ok || !(await response.json()).success) throw new Error(`Status ${response.status}`);
+}
+
+// The site has no backend. Email goes out through Web3Forms. WhatsApp only opens with
+// the message filled in, so its confirmation must say that they still have to press send.
 export default function EnquiryForm({ onSent }) {
   const id = useId();
+  const [isSending, setIsSending] = useState(false);
+  const [problem, setProblem] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    if (isSending) return;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setProblem('');
+
+    if (e.nativeEvent.submitter?.value === 'email') {
+      // Only an emailed enquiry needs an address, because WhatsApp shows who sent it
+      if (!data.get('email').trim()) {
+        setProblem('Add your email address so we can reply to you.');
+        form.elements.email.focus();
+        return;
+      }
+      setIsSending(true);
+      try {
+        await sendEmail(data);
+        form.reset();
+        onSent('Your enquiry has been sent. We will reply by email.');
+      } catch (error) {
+        console.error('Enquiry email failed', error);
+        setProblem(`Your enquiry was not sent. Try again, use WhatsApp, or email ${companyDetails.contact.email}.`);
+      } finally {
+        setIsSending(false);
+      }
+      return;
+    }
+
     const text = [
       `Hi HARVID, I'm ${data.get('name')}.`,
       `I need: ${data.get('topic')}`,
@@ -16,15 +55,9 @@ export default function EnquiryForm({ onSent }) {
       data.get('message')
     ].join('\n');
 
-    if (e.nativeEvent.submitter?.value === 'email') {
-      const subject = encodeURIComponent(`Website enquiry from ${data.get('name')}`);
-      window.location.href = `mailto:${companyDetails.contact.email}?subject=${subject}&body=${encodeURIComponent(text)}`;
-      onSent('Your message is ready in your email app. Press send there to reach us.');
-    } else {
-      const url = `https://wa.me/${companyDetails.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-      onSent('Your message is ready in WhatsApp. Press send there to reach us.');
-    }
+    const url = `https://wa.me/${companyDetails.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    onSent('Your message is ready in WhatsApp. Press send there to reach us.');
   };
 
   return (
@@ -42,6 +75,13 @@ export default function EnquiryForm({ onSent }) {
         </div>
       </div>
       <div>
+        <label htmlFor={`${id}-email`} className="block mb-2 font-semibold">
+          Your email <span className="font-normal text-muted">(needed to send by email)</span>
+        </label>
+        <input id={`${id}-email`} name="email" type="email" autoComplete="email" className="field" />
+      </div>
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <div>
         <label htmlFor={`${id}-message`} className="block mb-2 font-semibold">Tell us about it</label>
         <textarea
           id={`${id}-message`}
@@ -52,9 +92,12 @@ export default function EnquiryForm({ onSent }) {
           className="field resize-y"
         />
       </div>
+      {problem && <p role="alert" className="border-l-4 border-brand pl-3 font-medium">{problem}</p>}
       <div className="flex flex-col sm:flex-row gap-3">
         <button type="submit" value="whatsapp" className="btn btn-brand">Send on WhatsApp</button>
-        <button type="submit" value="email" className="btn btn-quiet">Send by email</button>
+        <button type="submit" value="email" disabled={isSending} className="btn btn-quiet disabled:opacity-60">
+          {isSending ? 'Sending…' : 'Send by email'}
+        </button>
       </div>
     </form>
   );

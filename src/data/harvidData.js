@@ -12,6 +12,10 @@ export const companyDetails = {
   }
 };
 
+// Web3Forms access key: delivers website enquiries to the inbox it was created for.
+// It is meant to be used in the browser, so it is not a secret.
+export const enquiryFormKey = "9f527487-5d44-4f4f-a785-0fd253f51737";
+
 // Scripted scenarios for the hero demo. No real customer data.
 export const agentScenarios = [
   {
